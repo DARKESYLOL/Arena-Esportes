@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button *ngIf="!isEditing" aria-label="Abrir menu"></ion-menu-button>
+      <ion-back-button *ngIf="isEditing" defaultHref="/partidas/novo" aria-label="Voltar para partidas"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Partidas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadMatches($event)" aria-label="Atualizar partidas">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="app-shell">
+    <section class="section-title" aria-labelledby="match-form-title">
+      <div>
+        <h1 id="match-form-title">{{ isEditing ? 'Editar partida' : 'Cadastro de partidas' }}</h1>
+        <p>{{ matches.length }} registros no SQLite</p>
+      </div>
+    </section>
+
+    <ion-card class="form-card">
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-icon slot="start" name="trophy-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Adversario</ion-label>
+              <ion-input formControlName="adversario" aria-label="Adversario da partida"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('adversario', 'required')">
+              Informe o adversario.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="calendar-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Data</ion-label>
+              <ion-input formControlName="data" type="date" aria-label="Data da partida"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('data', 'required')">
+              Informe a data.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="location-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Local</ion-label>
+              <ion-input formControlName="local" aria-label="Local da partida"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('local', 'required')">
+              Informe o local.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="medal-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Resultado</ion-label>
+              <ion-select formControlName="resultado" interface="popover" aria-label="Resultado da partida">
+                <ion-select-option *ngFor="let result of results" [value]="result">{{ result }}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('resultado', 'required')">
+              Informe o resultado.
+            </ion-note>
+          </ion-list>
+
+          <div class="form-actions">
+            <ion-button expand="block" type="submit" [disabled]="saving" aria-label="Salvar partida">
+              <ion-icon slot="start" name="save-outline" aria-hidden="true"></ion-icon>
+              {{ isEditing ? 'Atualizar partida' : 'Salvar partida' }}
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <section class="section-title matches-heading" aria-labelledby="matches-list-title">
+      <div>
+        <h2 id="matches-list-title">Partidas registradas</h2>
+      </div>
+    </section>
+
+    <section class="card-grid" *ngIf="matches.length; else noMatches">
+      <ion-card class="data-card match-card" *ngFor="let match of matches; trackBy: trackByMatch">
+        <ion-card-header>
+          <ion-card-title>{{ match.adversario }}</ion-card-title>
+          <ion-card-subtitle>{{ formatDate(match.data) }} - {{ match.local }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-chip [color]="match.resultado === 'Vitoria' ? 'success' : match.resultado === 'Derrota' ? 'danger' : 'primary'">
+            {{ match.resultado }}
+          </ion-chip>
+
+          <div class="card-actions">
+            <ion-button
+              size="small"
+              fill="outline"
+              [routerLink]="['/partidas', match.id]"
+              [attr.aria-label]="'Editar partida contra ' + match.adversario"
+            >
+              <ion-icon slot="start" name="create-outline" aria-hidden="true"></ion-icon>
+              Editar
+            </ion-button>
+            <ion-button
+              size="small"
+              color="danger"
+              fill="outline"
+              (click)="confirmDelete(match)"
+              [attr.aria-label]="'Excluir partida contra ' + match.adversario"
+            >
+              <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+              Excluir
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <ng-template #noMatches>
+      <ion-card class="data-card">
+        <ion-card-content class="empty-state">
+          <div>
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+            <p>Nenhuma partida cadastrada.</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-template>
+  </main>
+</ion-content>

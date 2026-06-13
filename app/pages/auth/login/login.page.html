@@ -1,0 +1,84 @@
+<ion-content class="auth-content" fullscreen>
+  <main class="auth-shell">
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <span class="auth-logo" aria-hidden="true">
+          <ion-icon name="trophy-outline"></ion-icon>
+        </span>
+        <h1>Arena Sports</h1>
+      </div>
+
+      <ion-card class="auth-card">
+        <ion-card-header>
+          <ion-card-title id="login-title">Entrar</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <ion-list lines="full">
+              <ion-item>
+                <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
+                <ion-label position="stacked">E-mail</ion-label>
+                <ion-input
+                  formControlName="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  aria-label="E-mail"
+                ></ion-input>
+              </ion-item>
+              <ion-note class="validation-message" *ngIf="hasError('email', 'required')">
+                Informe o e-mail.
+              </ion-note>
+              <ion-note class="validation-message" *ngIf="hasError('email', 'email')">
+                Informe um e-mail valido.
+              </ion-note>
+
+              <ion-item>
+                <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+                <ion-label position="stacked">Senha</ion-label>
+                <ion-input
+                  formControlName="senha"
+                  [type]="passwordVisible ? 'text' : 'password'"
+                  autocomplete="current-password"
+                  aria-label="Senha"
+                ></ion-input>
+                <ion-button
+                  slot="end"
+                  fill="clear"
+                  type="button"
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+                >
+                  <ion-icon [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+                </ion-button>
+              </ion-item>
+              <ion-note class="validation-message" *ngIf="hasError('senha', 'required')">
+                Informe a senha.
+              </ion-note>
+              <ion-note class="validation-message" *ngIf="hasError('senha', 'minlength')">
+                A senha precisa ter no minimo 6 caracteres.
+              </ion-note>
+            </ion-list>
+
+            <ion-button
+              class="auth-submit"
+              expand="block"
+              type="submit"
+              [disabled]="loading"
+              aria-label="Entrar no Arena Sports"
+            >
+              <ion-spinner *ngIf="loading" name="crescent" aria-hidden="true"></ion-spinner>
+              <span *ngIf="!loading">Entrar</span>
+            </ion-button>
+          </form>
+
+          <nav class="auth-links" aria-label="Acoes de acesso">
+            <a routerLink="/cadastro">Criar conta</a>
+            <a routerLink="/recuperar-senha">Esqueci minha senha</a>
+          </nav>
+        </ion-card-content>
+      </ion-card>
+    </section>
+  </main>
+</ion-content>

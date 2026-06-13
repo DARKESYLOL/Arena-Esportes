@@ -1,0 +1,73 @@
+.filter-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(190px, 0.7fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+ion-searchbar {
+  min-height: 58px;
+  padding: 0;
+  --box-shadow: 0 8px 24px rgba(19, 53, 89, 0.08);
+  --border-radius: 8px;
+  --background: var(--app-card-background);
+}
+
+.sport-filter {
+  border: 1px solid rgba(25, 118, 210, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(19, 53, 89, 0.08);
+}
+
+.athlete-grid {
+  align-items: stretch;
+}
+
+.athlete-card {
+  height: 100%;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(25, 118, 210, 0.12);
+  color: var(--ion-color-primary);
+  font-size: 2rem;
+}
+
+ion-card-title {
+  color: var(--app-heading-color);
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+
+ion-card-subtitle {
+  margin-top: 2px;
+  color: var(--app-muted-color);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.card-actions ion-button {
+  min-width: 112px;
+}
+
+@media (max-width: 680px) {
+  .filter-panel {
+    grid-template-columns: 1fr;
+  }
+}

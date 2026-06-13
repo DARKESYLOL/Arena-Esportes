@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button *ngIf="!isEditing" aria-label="Abrir menu"></ion-menu-button>
+      <ion-back-button *ngIf="isEditing" defaultHref="/atletas" aria-label="Voltar para gestao de atletas"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar atleta' : 'Cadastro de atletas' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="app-shell">
+    <section class="section-title" aria-labelledby="athlete-form-title">
+      <div>
+        <h1 id="athlete-form-title">{{ isEditing ? 'Editar atleta' : 'Novo atleta' }}</h1>
+        <p>{{ isEditing ? 'Atualize os dados esportivos.' : 'Registre um atleta no SQLite.' }}</p>
+      </div>
+      <ion-button routerLink="/atletas" fill="outline" aria-label="Abrir gestao de atletas">
+        <ion-icon slot="start" name="people-outline" aria-hidden="true"></ion-icon>
+        Atletas
+      </ion-button>
+    </section>
+
+    <ion-card class="form-card">
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Nome</ion-label>
+              <ion-input formControlName="nome" autocomplete="name" aria-label="Nome do atleta"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('nome', 'required')">
+              Informe o nome.
+            </ion-note>
+            <ion-note class="validation-message" *ngIf="hasError('nome', 'minlength')">
+              O nome precisa ter pelo menos 3 caracteres.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="time-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Idade</ion-label>
+              <ion-input
+                formControlName="idade"
+                type="number"
+                min="1"
+                max="120"
+                inputmode="numeric"
+                aria-label="Idade do atleta"
+              ></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('idade', 'required')">
+              Informe a idade.
+            </ion-note>
+            <ion-note class="validation-message" *ngIf="hasError('idade', 'min') || hasError('idade', 'max')">
+              Informe uma idade entre 1 e 120.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="football-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Esporte</ion-label>
+              <ion-input formControlName="esporte" aria-label="Esporte do atleta"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('esporte', 'required')">
+              Informe o esporte.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Posicao</ion-label>
+              <ion-input formControlName="posicao" aria-label="Posicao do atleta"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('posicao', 'required')">
+              Informe a posicao.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="people-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Equipe</ion-label>
+              <ion-input formControlName="equipe" aria-label="Equipe do atleta"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('equipe', 'required')">
+              Informe a equipe.
+            </ion-note>
+          </ion-list>
+
+          <div class="form-actions">
+            <ion-button expand="block" type="submit" [disabled]="saving || loading" aria-label="Salvar atleta">
+              <ion-icon slot="start" name="save-outline" aria-hidden="true"></ion-icon>
+              {{ isEditing ? 'Atualizar atleta' : 'Salvar atleta' }}
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </main>
+</ion-content>

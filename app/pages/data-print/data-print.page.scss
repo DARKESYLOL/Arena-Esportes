@@ -1,0 +1,65 @@
+.compact {
+  align-items: center;
+  flex-direction: row;
+  margin-top: 22px;
+}
+
+.compact h2 {
+  font-size: 1.18rem;
+}
+
+.data-section + .data-section {
+  margin-top: 10px;
+}
+
+.print-list {
+  display: grid;
+  gap: 10px;
+}
+
+.print-card ion-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.print-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.print-heading ion-icon {
+  flex: 0 0 auto;
+  color: var(--ion-color-primary);
+  font-size: 1.75rem;
+}
+
+.print-heading strong,
+.print-heading span {
+  display: block;
+}
+
+.print-heading strong {
+  color: var(--app-heading-color);
+  font-size: 1rem;
+}
+
+.print-heading span {
+  margin-top: 3px;
+  color: var(--app-muted-color);
+  overflow-wrap: anywhere;
+}
+
+ion-button[fill="outline"] {
+  --border-color: rgba(25, 118, 210, 0.4);
+}
+
+@media (max-width: 560px) {
+  .print-card ion-card-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

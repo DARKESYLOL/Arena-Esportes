@@ -1,0 +1,82 @@
+.auth-content {
+  --background: linear-gradient(145deg, #1976d2 0%, #2e7d32 100%);
+}
+
+.auth-shell {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.auth-panel {
+  width: min(100%, 430px);
+}
+
+.auth-brand {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.auth-logo {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 2.4rem;
+}
+
+.auth-brand h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.65rem);
+  font-weight: 900;
+}
+
+.auth-card {
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(8, 28, 49, 0.28);
+}
+
+ion-card-title {
+  color: var(--app-heading-color);
+  font-size: 1.45rem;
+  font-weight: 850;
+}
+
+ion-list {
+  background: transparent;
+}
+
+.auth-submit {
+  margin-top: 18px;
+}
+
+.auth-submit ion-spinner {
+  width: 22px;
+  height: 22px;
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.auth-links a {
+  color: var(--ion-color-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-links a:focus-visible {
+  outline: 3px solid var(--ion-color-warning);
+  outline-offset: 4px;
+}

@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)" aria-label="Atualizar dashboard">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="app-shell">
+    <section class="hero-band" aria-labelledby="home-title">
+      <div>
+        <p class="eyebrow">Arena Sports</p>
+        <h1 id="home-title">Painel esportivo</h1>
+      </div>
+      <ion-icon name="football-outline" aria-hidden="true"></ion-icon>
+    </section>
+
+    <section class="stats-grid" aria-label="Indicadores principais">
+      <ion-card class="metric-card">
+        <ion-card-content>
+          <span class="metric-icon" aria-hidden="true">
+            <ion-icon name="people-outline"></ion-icon>
+          </span>
+          <div>
+            <p class="metric-value">{{ summary.totalAtletas }}</p>
+            <p class="metric-label">Atletas cadastrados</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="metric-card">
+        <ion-card-content>
+          <span class="metric-icon" aria-hidden="true">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </span>
+          <div>
+            <p class="metric-value">{{ summary.totalPartidas }}</p>
+            <p class="metric-label">Partidas cadastradas</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section class="dashboard-grid">
+      <ion-card class="data-card next-match-card">
+        <ion-card-header>
+          <ion-card-title>Proxima partida</ion-card-title>
+        </ion-card-header>
+        <ion-card-content *ngIf="summary.proximaPartida; else noMatch">
+          <div class="match-summary">
+            <span class="match-icon" aria-hidden="true">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </span>
+            <div>
+              <h2>{{ summary.proximaPartida.adversario }}</h2>
+              <p>{{ formatDate(summary.proximaPartida.data) }} em {{ summary.proximaPartida.local }}</p>
+              <ion-chip color="success">{{ summary.proximaPartida.resultado }}</ion-chip>
+            </div>
+          </div>
+        </ion-card-content>
+        <ng-template #noMatch>
+          <ion-card-content class="empty-inline">
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+            <span>Nenhuma partida futura cadastrada.</span>
+          </ion-card-content>
+        </ng-template>
+      </ion-card>
+
+      <ion-card class="data-card">
+        <ion-card-header>
+          <ion-card-title>Resumo geral</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="summary-list">
+            <div>
+              <strong>{{ summary.totalAtletas }}</strong>
+              <span>atletas no elenco</span>
+            </div>
+            <div>
+              <strong>{{ summary.totalPartidas }}</strong>
+              <span>partidas registradas</span>
+            </div>
+            <div>
+              <strong>{{ summary.atletasPorEsporte.length }}</strong>
+              <span>esportes ativos</span>
+            </div>
+          </div>
+          <ion-button routerLink="/atletas/novo" expand="block" aria-label="Cadastrar novo atleta">
+            <ion-icon slot="start" name="add-circle-outline" aria-hidden="true"></ion-icon>
+            Novo atleta
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section class="sport-panel" aria-labelledby="sport-chart-title">
+      <div class="section-title">
+        <div>
+          <h2 id="sport-chart-title">Atletas por esporte</h2>
+        </div>
+      </div>
+
+      <ion-card class="data-card">
+        <ion-card-content *ngIf="summary.atletasPorEsporte.length; else noSports">
+          <div class="bar-row" *ngFor="let item of summary.atletasPorEsporte">
+            <div class="bar-label">
+              <span>{{ item.esporte }}</span>
+              <strong>{{ item.total }}</strong>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <span [style.width]="sportWidth(item.total)"></span>
+            </div>
+          </div>
+        </ion-card-content>
+        <ng-template #noSports>
+          <ion-card-content class="empty-state">
+            <div>
+              <ion-icon name="bar-chart-outline" aria-hidden="true"></ion-icon>
+              <p>Nenhum atleta cadastrado.</p>
+            </div>
+          </ion-card-content>
+        </ng-template>
+      </ion-card>
+    </section>
+  </main>
+</ion-content>

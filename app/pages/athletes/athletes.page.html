@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gestao de atletas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)" aria-label="Atualizar atletas">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="app-shell">
+    <section class="section-title" aria-labelledby="athletes-title">
+      <div>
+        <h1 id="athletes-title">Atletas</h1>
+        <p>{{ filteredAthletes.length }} de {{ athletes.length }} registros</p>
+      </div>
+      <ion-button routerLink="/atletas/novo" aria-label="Cadastrar novo atleta">
+        <ion-icon slot="start" name="add-circle-outline" aria-hidden="true"></ion-icon>
+        Novo
+      </ion-button>
+    </section>
+
+    <section class="filter-panel" aria-label="Busca e filtro de atletas">
+      <ion-searchbar
+        [value]="searchTerm"
+        (ionInput)="onSearch($event)"
+        placeholder="Buscar atleta"
+        aria-label="Buscar atletas"
+        show-clear-button="focus"
+      ></ion-searchbar>
+
+      <ion-item class="sport-filter">
+        <ion-icon slot="start" name="filter-outline" aria-hidden="true"></ion-icon>
+        <ion-label position="stacked">Filtrar por esporte</ion-label>
+        <ion-select [value]="selectedSport" (ionChange)="onSportChange($event)" aria-label="Filtrar atletas por esporte">
+          <ion-select-option value="Todos">Todos</ion-select-option>
+          <ion-select-option *ngFor="let sport of sports" [value]="sport">{{ sport }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </section>
+
+    <section class="card-grid athlete-grid" *ngIf="filteredAthletes.length; else noAthletes">
+      <ion-card class="data-card athlete-card" *ngFor="let athlete of filteredAthletes; trackBy: trackByAthlete">
+        <ion-card-header>
+          <div class="card-heading">
+            <span class="avatar" aria-hidden="true">
+              <ion-icon name="person-circle-outline"></ion-icon>
+            </span>
+            <div>
+              <ion-card-title>{{ athlete.nome }}</ion-card-title>
+              <ion-card-subtitle>{{ athlete.equipe }}</ion-card-subtitle>
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="chip-row">
+            <ion-chip color="primary">{{ athlete.esporte }}</ion-chip>
+            <ion-chip color="success">{{ athlete.posicao }}</ion-chip>
+            <ion-chip>{{ athlete.idade }} anos</ion-chip>
+          </div>
+
+          <div class="card-actions">
+            <ion-button
+              size="small"
+              fill="outline"
+              [routerLink]="['/atletas', athlete.id]"
+              [attr.aria-label]="'Editar atleta ' + athlete.nome"
+            >
+              <ion-icon slot="start" name="create-outline" aria-hidden="true"></ion-icon>
+              Editar
+            </ion-button>
+            <ion-button
+              size="small"
+              color="danger"
+              fill="outline"
+              (click)="confirmDelete(athlete)"
+              [attr.aria-label]="'Excluir atleta ' + athlete.nome"
+            >
+              <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+              Excluir
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <ng-template #noAthletes>
+      <ion-card class="data-card">
+        <ion-card-content class="empty-state">
+          <div>
+            <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+            <p>Nenhum atleta encontrado.</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-template>
+  </main>
+</ion-content>

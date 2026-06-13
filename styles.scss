@@ -1,0 +1,189 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "theme/variables";
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--ion-background-color);
+  color: var(--ion-text-color);
+}
+
+ion-content {
+  --background: var(--app-page-background);
+}
+
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+}
+
+ion-button {
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+ion-item {
+  --border-color: rgba(25, 118, 210, 0.18);
+  --highlight-color-focused: var(--ion-color-primary);
+  --min-height: 58px;
+}
+
+ion-input,
+ion-select,
+ion-searchbar {
+  font-size: clamp(1rem, 1rem + 0.15vw, 1.08rem);
+}
+
+.app-shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+
+.section-title h1,
+.section-title h2 {
+  margin: 0;
+  color: var(--app-heading-color);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.8rem);
+  font-weight: 800;
+}
+
+.section-title p {
+  margin: 4px 0 0;
+  color: var(--app-muted-color);
+  line-height: 1.45;
+}
+
+.stats-grid,
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  border: 1px solid rgba(25, 118, 210, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(19, 53, 89, 0.08);
+}
+
+.metric-card ion-card-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.metric-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(46, 125, 50, 0.12);
+  color: var(--ion-color-success);
+  font-size: 1.55rem;
+}
+
+.metric-value {
+  margin: 0;
+  color: var(--app-heading-color);
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem);
+  font-weight: 850;
+}
+
+.metric-label {
+  margin: 2px 0 0;
+  color: var(--app-muted-color);
+  font-size: 0.95rem;
+}
+
+.form-card,
+.data-card {
+  border: 1px solid rgba(25, 118, 210, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(19, 53, 89, 0.08);
+}
+
+.form-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.validation-message {
+  display: block;
+  padding: 6px 16px 0;
+  color: var(--ion-color-danger);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  padding: 24px;
+  color: var(--app-muted-color);
+  text-align: center;
+}
+
+.empty-state ion-icon {
+  margin-bottom: 8px;
+  color: var(--ion-color-primary);
+  font-size: 2.2rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats-grid,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

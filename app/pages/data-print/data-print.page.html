@@ -1,0 +1,123 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dados SQLite</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)" aria-label="Atualizar dados do SQLite">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="app-shell">
+    <section class="section-title" aria-labelledby="data-title">
+      <div>
+        <h1 id="data-title">Impressao dos dados</h1>
+        <p>Usuarios, atletas e partidas carregados do SQLite</p>
+      </div>
+      <ion-button fill="outline" (click)="load()" aria-label="Atualizar dados">
+        <ion-icon slot="start" name="refresh-outline" aria-hidden="true"></ion-icon>
+        Atualizar
+      </ion-button>
+    </section>
+
+    <section class="data-section" aria-labelledby="users-title">
+      <div class="section-title compact">
+        <h2 id="users-title">Usuarios cadastrados</h2>
+        <ion-badge color="primary">{{ users.length }}</ion-badge>
+      </div>
+
+      <div class="print-list" *ngIf="users.length; else noUsers">
+        <ion-card class="data-card print-card" *ngFor="let user of users; trackBy: trackByUser">
+          <ion-card-content>
+            <div class="print-heading">
+              <ion-icon name="person-circle-outline" aria-hidden="true"></ion-icon>
+              <div>
+                <strong>#{{ user.id }} - {{ user.nome }}</strong>
+                <span>{{ user.email }}</span>
+              </div>
+            </div>
+            <ion-chip>Senha protegida</ion-chip>
+          </ion-card-content>
+        </ion-card>
+      </div>
+      <ng-template #noUsers>
+        <ion-card class="data-card">
+          <ion-card-content class="empty-state">
+            <div>
+              <ion-icon name="person-circle-outline" aria-hidden="true"></ion-icon>
+              <p>Nenhum usuario cadastrado.</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ng-template>
+    </section>
+
+    <section class="data-section" aria-labelledby="athletes-print-title">
+      <div class="section-title compact">
+        <h2 id="athletes-print-title">Atletas cadastrados</h2>
+        <ion-badge color="success">{{ athletes.length }}</ion-badge>
+      </div>
+
+      <div class="print-list" *ngIf="athletes.length; else noAthletes">
+        <ion-card class="data-card print-card" *ngFor="let athlete of athletes; trackBy: trackByAthlete">
+          <ion-card-content>
+            <div class="print-heading">
+              <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+              <div>
+                <strong>#{{ athlete.id }} - {{ athlete.nome }}</strong>
+                <span>{{ athlete.esporte }} | {{ athlete.posicao }} | {{ athlete.equipe }}</span>
+              </div>
+            </div>
+            <ion-chip>{{ athlete.idade }} anos</ion-chip>
+          </ion-card-content>
+        </ion-card>
+      </div>
+      <ng-template #noAthletes>
+        <ion-card class="data-card">
+          <ion-card-content class="empty-state">
+            <div>
+              <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+              <p>Nenhum atleta cadastrado.</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ng-template>
+    </section>
+
+    <section class="data-section" aria-labelledby="matches-print-title">
+      <div class="section-title compact">
+        <h2 id="matches-print-title">Partidas cadastradas</h2>
+        <ion-badge color="primary">{{ matches.length }}</ion-badge>
+      </div>
+
+      <div class="print-list" *ngIf="matches.length; else noMatches">
+        <ion-card class="data-card print-card" *ngFor="let match of matches; trackBy: trackByMatch">
+          <ion-card-content>
+            <div class="print-heading">
+              <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+              <div>
+                <strong>#{{ match.id }} - {{ match.adversario }}</strong>
+                <span>{{ formatDate(match.data) }} | {{ match.local }}</span>
+              </div>
+            </div>
+            <ion-chip>{{ match.resultado }}</ion-chip>
+          </ion-card-content>
+        </ion-card>
+      </div>
+      <ng-template #noMatches>
+        <ion-card class="data-card">
+          <ion-card-content class="empty-state">
+            <div>
+              <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+              <p>Nenhuma partida cadastrada.</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ng-template>
+    </section>
+  </main>
+</ion-content>

@@ -1,0 +1,64 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.74);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 1.55rem;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+ion-menu {
+  --width: min(312px, 86vw);
+  --background: var(--app-card-background);
+}
+
+.menu-list {
+  padding: 12px;
+}
+
+ion-item {
+  margin-bottom: 6px;
+  border-radius: 8px;
+  --background: transparent;
+  --background-hover: rgba(25, 118, 210, 0.08);
+  --background-focused: rgba(25, 118, 210, 0.12);
+  --color: var(--ion-text-color);
+}
+
+ion-item.selected {
+  --background: rgba(25, 118, 210, 0.13);
+  --color: var(--ion-color-primary);
+  font-weight: 800;
+}
+
+ion-footer ion-list {
+  padding: 8px 12px 12px;
+}
+
+ion-label small {
+  display: block;
+  margin-top: 2px;
+  color: var(--app-muted-color);
+  font-size: 0.78rem;
+}

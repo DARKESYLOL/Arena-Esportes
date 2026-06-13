@@ -1,0 +1,32 @@
+ion-list {
+  background: transparent;
+}
+
+.matches-heading {
+  margin-top: 18px;
+}
+
+ion-card-title {
+  color: var(--app-heading-color);
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+
+ion-card-subtitle {
+  color: var(--app-muted-color);
+}
+
+.match-card {
+  height: 100%;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.card-actions ion-button {
+  min-width: 112px;
+}

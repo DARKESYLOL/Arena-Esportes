@@ -1,0 +1,48 @@
+:root {
+  --ion-color-primary: #1976d2;
+  --ion-color-primary-rgb: 25, 118, 210;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1668b9;
+  --ion-color-primary-tint: #3084d7;
+
+  --ion-color-success: #2e7d32;
+  --ion-color-success-rgb: 46, 125, 50;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e2c;
+  --ion-color-success-tint: #438a47;
+
+  --ion-color-warning: #f9a825;
+  --ion-color-warning-rgb: 249, 168, 37;
+  --ion-color-warning-contrast: #1c1f23;
+  --ion-color-warning-contrast-rgb: 28, 31, 35;
+  --ion-color-warning-shade: #db9421;
+  --ion-color-warning-tint: #fab13b;
+
+  --ion-color-danger: #c62828;
+  --ion-color-danger-rgb: 198, 40, 40;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ae2323;
+  --ion-color-danger-tint: #cc3e3e;
+
+  --ion-font-family: Inter, Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ion-background-color: #f4f8fb;
+  --ion-text-color: #152536;
+  --app-page-background: linear-gradient(180deg, #f4f8fb 0%, #ffffff 62%);
+  --app-heading-color: #10253d;
+  --app-muted-color: #506174;
+  --app-card-background: #ffffff;
+}
+
+body.dark {
+  --ion-background-color: #101820;
+  --ion-text-color: #eef5f9;
+  --ion-item-background: #152231;
+  --ion-card-background: #152231;
+  --app-page-background: linear-gradient(180deg, #101820 0%, #132232 100%);
+  --app-heading-color: #f7fbff;
+  --app-muted-color: #b6c4d2;
+  --app-card-background: #152231;
+}

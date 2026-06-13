@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Arena Sports</title>
+  <rect width="64" height="64" rx="12" fill="#1976D2"/>
+  <path d="M14 42c8 7 28 7 36 0" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M19 23c8-8 18-8 26 0" fill="none" stroke="#2E7D32" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="8" fill="#FFFFFF"/>
+  <path d="M32 24v16M24 32h16" stroke="#1976D2" stroke-width="3" stroke-linecap="round"/>
+</svg>

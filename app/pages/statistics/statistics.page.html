@@ -1,0 +1,153 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Estatisticas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)" aria-label="Atualizar estatisticas">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="app-shell">
+    <section class="section-title" aria-labelledby="stats-title">
+      <div>
+        <h1 id="stats-title">Estatisticas</h1>
+        <p>Indicadores do banco SQLite</p>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Indicadores de partidas">
+      <ion-card class="metric-card">
+        <ion-card-content>
+          <span class="metric-icon" aria-hidden="true">
+            <ion-icon name="stats-chart-outline"></ion-icon>
+          </span>
+          <div>
+            <p class="metric-value">{{ statistics.partidas.totalDisputadas }}</p>
+            <p class="metric-label">Partidas disputadas</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="metric-card">
+        <ion-card-content>
+          <span class="metric-icon success" aria-hidden="true">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+          </span>
+          <div>
+            <p class="metric-value">{{ statistics.partidas.vitorias }}</p>
+            <p class="metric-label">Vitorias</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="metric-card">
+        <ion-card-content>
+          <span class="metric-icon danger" aria-hidden="true">
+            <ion-icon name="close-circle-outline"></ion-icon>
+          </span>
+          <div>
+            <p class="metric-value">{{ statistics.partidas.derrotas }}</p>
+            <p class="metric-label">Derrotas</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="metric-card">
+        <ion-card-content>
+          <span class="metric-icon warning" aria-hidden="true">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+          </span>
+          <div>
+            <p class="metric-value">{{ statistics.partidas.empates }}</p>
+            <p class="metric-label">Empates</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section class="visual-grid">
+      <ion-card class="data-card">
+        <ion-card-header>
+          <ion-card-title>Resultados</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="result-row">
+            <div>
+              <div class="result-label">
+                <span>Vitorias</span>
+                <strong>{{ percent(statistics.partidas.vitorias) }}%</strong>
+              </div>
+              <div class="result-track success" aria-hidden="true">
+                <span [style.width]="resultWidth(statistics.partidas.vitorias)"></span>
+              </div>
+            </div>
+            <div>
+              <div class="result-label">
+                <span>Derrotas</span>
+                <strong>{{ percent(statistics.partidas.derrotas) }}%</strong>
+              </div>
+              <div class="result-track danger" aria-hidden="true">
+                <span [style.width]="resultWidth(statistics.partidas.derrotas)"></span>
+              </div>
+            </div>
+            <div>
+              <div class="result-label">
+                <span>Empates</span>
+                <strong>{{ percent(statistics.partidas.empates) }}%</strong>
+              </div>
+              <div class="result-track warning" aria-hidden="true">
+                <span [style.width]="resultWidth(statistics.partidas.empates)"></span>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="data-card">
+        <ion-card-header>
+          <ion-card-title>Partidas agendadas</ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="scheduled-card">
+          <span aria-hidden="true">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </span>
+          <strong>{{ statistics.partidas.agendadas }}</strong>
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section class="section-title" aria-labelledby="sport-stats-title">
+      <div>
+        <h2 id="sport-stats-title">Atletas por esporte</h2>
+      </div>
+    </section>
+
+    <ion-card class="data-card">
+      <ion-card-content *ngIf="statistics.atletasPorEsporte.length; else noSports">
+        <div class="sport-row" *ngFor="let item of statistics.atletasPorEsporte">
+          <div class="sport-label">
+            <span>{{ item.esporte }}</span>
+            <strong>{{ item.total }}</strong>
+          </div>
+          <div class="sport-track" aria-hidden="true">
+            <span [style.width]="sportWidth(item.total)"></span>
+          </div>
+        </div>
+      </ion-card-content>
+
+      <ng-template #noSports>
+        <ion-card-content class="empty-state">
+          <div>
+            <ion-icon name="bar-chart-outline" aria-hidden="true"></ion-icon>
+            <p>Nenhum dado estatistico disponivel.</p>
+          </div>
+        </ion-card-content>
+      </ng-template>
+    </ion-card>
+  </main>
+</ion-content>

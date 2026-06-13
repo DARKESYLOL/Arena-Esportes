@@ -1,0 +1,71 @@
+<ion-app>
+  <ion-split-pane contentId="main-content" when="md" [disabled]="!canShowMenu">
+    <ion-menu
+      *ngIf="canShowMenu"
+      contentId="main-content"
+      type="overlay"
+      aria-label="Menu principal do Arena Sports"
+    >
+      <ion-header>
+        <ion-toolbar>
+          <div class="brand" aria-label="Arena Sports">
+            <span class="brand-mark" aria-hidden="true">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </span>
+            <div>
+              <strong>Arena Sports</strong>
+              <small>Gestao esportiva</small>
+            </div>
+          </div>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <ion-list class="menu-list" lines="none">
+          <ion-menu-toggle auto-hide="false" *ngFor="let item of menuItems">
+            <ion-item
+              button
+              detail="false"
+              [routerLink]="item.route"
+              routerLinkActive="selected"
+              [attr.aria-label]="'Abrir ' + item.title"
+            >
+              <ion-icon slot="start" [name]="item.icon" aria-hidden="true"></ion-icon>
+              <ion-label>{{ item.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+
+      <ion-footer>
+        <ion-list lines="none">
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/perfil" detail="false" aria-label="Abrir perfil do usuario">
+              <ion-icon slot="start" name="person-circle-outline" aria-hidden="true"></ion-icon>
+              <ion-label>
+                <span>Perfil</span>
+                <small *ngIf="currentUser$ | async as user">{{ user.nome }}</small>
+              </ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-item>
+            <ion-icon slot="start" name="moon-outline" aria-hidden="true"></ion-icon>
+            <ion-toggle
+              [checked]="(isDarkMode$ | async) ?? false"
+              (ionChange)="toggleDarkMode($event.detail.checked)"
+              aria-label="Ativar ou desativar modo escuro"
+            >
+              Modo escuro
+            </ion-toggle>
+          </ion-item>
+          <ion-item button detail="false" (click)="logout()" aria-label="Sair da conta">
+            <ion-icon slot="start" name="log-out-outline" aria-hidden="true"></ion-icon>
+            <ion-label>Sair</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-footer>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

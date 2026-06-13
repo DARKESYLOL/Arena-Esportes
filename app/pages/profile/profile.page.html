@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Abrir menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="app-shell">
+    <section class="section-title" aria-labelledby="profile-title">
+      <div>
+        <h1 id="profile-title">Perfil do usuario</h1>
+        <p>Sessao persistida com Ionic Storage</p>
+      </div>
+    </section>
+
+    <ion-card class="form-card">
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Nome completo</ion-label>
+              <ion-input formControlName="nome" autocomplete="name" aria-label="Nome completo"></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('nome', 'required')">
+              Informe o nome.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">E-mail</ion-label>
+              <ion-input
+                formControlName="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                aria-label="E-mail"
+              ></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('email', 'required')">
+              Informe o e-mail.
+            </ion-note>
+            <ion-note class="validation-message" *ngIf="hasError('email', 'email')">
+              Informe um e-mail valido.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Nova senha</ion-label>
+              <ion-input
+                formControlName="senha"
+                type="password"
+                autocomplete="new-password"
+                aria-label="Nova senha"
+              ></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="hasError('senha', 'minlength')">
+              A senha precisa ter no minimo 6 caracteres.
+            </ion-note>
+
+            <ion-item>
+              <ion-icon slot="start" name="key-outline" aria-hidden="true"></ion-icon>
+              <ion-label position="stacked">Confirmar senha</ion-label>
+              <ion-input
+                formControlName="confirmarSenha"
+                type="password"
+                autocomplete="new-password"
+                aria-label="Confirmar senha"
+              ></ion-input>
+            </ion-item>
+            <ion-note class="validation-message" *ngIf="passwordMismatch">
+              As senhas precisam ser iguais.
+            </ion-note>
+          </ion-list>
+
+          <ion-item class="theme-toggle">
+            <ion-icon slot="start" name="moon-outline" aria-hidden="true"></ion-icon>
+            <ion-toggle
+              [checked]="(isDarkMode$ | async) ?? false"
+              (ionChange)="toggleDarkMode($event.detail.checked)"
+              aria-label="Ativar modo escuro"
+            >
+              Modo escuro
+            </ion-toggle>
+          </ion-item>
+
+          <div class="form-actions">
+            <ion-button expand="block" type="submit" [disabled]="saving" aria-label="Salvar perfil">
+              <ion-icon slot="start" name="save-outline" aria-hidden="true"></ion-icon>
+              Salvar perfil
+            </ion-button>
+            <ion-button
+              expand="block"
+              color="danger"
+              fill="outline"
+              type="button"
+              (click)="confirmDeleteAccount()"
+              aria-label="Excluir conta do usuario"
+            >
+              <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+              Excluir conta
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </main>
+</ion-content>
